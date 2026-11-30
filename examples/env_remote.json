@@ -1,0 +1,7 @@
+{
+  "backend": "remote",
+  "manager_url": "http://desktop-manager.example.com:8000",
+  "timeout": 600,
+  "setup_wait_seconds": 60,
+  "grade_wait_seconds": 20
+}

@@ -1,0 +1,11 @@
+{
+  "backend": "local",
+  "provider_name": "vmware",
+  "path_to_vm": "/path/to/Ubuntu.vmx",
+  "snapshot_name": "init_state",
+  "screen_size": [1920, 1080],
+  "headless": true,
+  "os_type": "Ubuntu",
+  "setup_wait_seconds": 60,
+  "grade_wait_seconds": 20
+}

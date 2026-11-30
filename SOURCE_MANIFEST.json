@@ -1,0 +1,189 @@
+{
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "harness2/__init__.py",
+      "sha256": "b9053b0687be347269bb506e2cfe285e93f32d56ae7dd279cead1c296a111fca"
+    },
+    {
+      "path": "harness2/__main__.py",
+      "sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3"
+    },
+    {
+      "path": "harness2/backend.py",
+      "sha256": "b6727851df3f6e0d755d49f5a58dc69dd9933e9ed53f7e19a05a34ad202d3c24"
+    },
+    {
+      "path": "harness2/cli.py",
+      "sha256": "9fd629028f1ea429c97ac2159578b9b6c17b518441da2c08f30489d3fdfc1c97"
+    },
+    {
+      "path": "harness2/completion.py",
+      "sha256": "32762523875b464d106a4736ac2d4871b6056493ef4784f2fe0eb19789c30b82"
+    },
+    {
+      "path": "harness2/config.py",
+      "sha256": "2008832501bee4eed4742c0f9637af6089d179d7f94dfb870a8a7ea472d44f32"
+    },
+    {
+      "path": "harness2/coordinate_runtime.py",
+      "sha256": "c320163c05a1ac6247119cd722bbc1162ce24d151e78835a79401038dfee2fd7"
+    },
+    {
+      "path": "harness2/history.py",
+      "sha256": "e426e98075733db28863a4f480f5fa6196ee204b16093314553408a7c846851d"
+    },
+    {
+      "path": "harness2/judge.py",
+      "sha256": "daeed8bc3b140791e8d506dfb4d6e6684d96a1962171b929764f3b7ae6da932a"
+    },
+    {
+      "path": "harness2/metrics.py",
+      "sha256": "9d7129c11a1072170b497adb3d7d480f2e4b3ba91ad305776bca4843eb395f92"
+    },
+    {
+      "path": "harness2/prompt.py",
+      "sha256": "c2cccc58a338b64fafa5aa9e7c56a33b55b8af2023a8fee268b723bd75038596"
+    },
+    {
+      "path": "harness2/protocol.py",
+      "sha256": "bc6f85bc4ee93c0854877ca7694cbb2f88a5d890b531fc8677aa2d133feb4e08"
+    },
+    {
+      "path": "harness2/provider.py",
+      "sha256": "88b54d3d52500ea2cbbd7de6346adac8ea16c11dae7354c70327c3a6a6f94b55"
+    },
+    {
+      "path": "harness2/records.py",
+      "sha256": "4587176247169166d04f55d953f9dbf0211d27db46fb3f7515cb76100424144c"
+    },
+    {
+      "path": "harness2/report.py",
+      "sha256": "2d5a6a42511b2fd529716c39fb280307f056143318f26e703e8c54c1ec756051"
+    },
+    {
+      "path": "harness2/runner.py",
+      "sha256": "fe44e5dc828b75fc5c4bacd8c64f49f3025eaf137bf26fe1c6ebfd2e06fd4ad5"
+    },
+    {
+      "path": "harness2/suite.py",
+      "sha256": "76c375db6b05790df88c5145ca134194522ff7bd2e4359543c09347bdb2fc96b"
+    },
+    {
+      "path": "harness2/tools.py",
+      "sha256": "150c7bf133f981e1560a16cb817271580422a8d28aa3d0959b4209129a01cc6c"
+    },
+    {
+      "path": "harness2/prompts/code.txt",
+      "sha256": "6c68f8f9dbad11a6ec3eb9b552637390106b05eff4b03df7ea9909a4724a4e29"
+    },
+    {
+      "path": "harness2/prompts/json.txt",
+      "sha256": "e19d10a55733f5f8996200600db39b8653b2be2de1098a441a1506b950f05583"
+    },
+    {
+      "path": "harness2/prompts/xml.txt",
+      "sha256": "56e5218effad116b3b213e0045a33724add1a25878966ed6bdf3aa9dafe29c9a"
+    },
+    {
+      "path": "tools/freeze_sources.py",
+      "sha256": "7fdb460d20df521b2563595c86021f94d27e7c39df1b2113f45355f15c0c4225"
+    },
+    {
+      "path": "tools/run_matrix.py",
+      "sha256": "6fdb46aca0cc9fab9392e97d044f73e63abc327430a78df577e9be706be71d14"
+    },
+    {
+      "path": "tools/select_tasks.py",
+      "sha256": "e5bcd8fe8b853d40bea0ac4828167f2dcea66e2313a2e72f8bc192db7b2489e0"
+    },
+    {
+      "path": "tests/test_benchmark.py",
+      "sha256": "114d2017c147f8a7064bf5bbda22fb988726e035a2fe2bf8090ee694c1c62c80"
+    },
+    {
+      "path": "tests/test_budget50.py",
+      "sha256": "eb38998c2369cbb14d1b57d642164dd9f9468d663e38ea2c6817ba6545731d41"
+    },
+    {
+      "path": "tests/test_code_block_contracts.py",
+      "sha256": "76951e06bb1d5645abcccfabf7c7ca1582b47d4f4c754c8db77550a7eb0f2fbf"
+    },
+    {
+      "path": "tests/test_completion_declaration.py",
+      "sha256": "338959ca198aefcff9d18b3d3ee52f3772c9fc9dd441ca9983417e9d38faba59"
+    },
+    {
+      "path": "tests/test_completion_judge.py",
+      "sha256": "7c099eb6565048771e9d3c825c44e0eb5552dac81c746cad61d90ab059a8b4b9"
+    },
+    {
+      "path": "tests/test_coordinate_matching.py",
+      "sha256": "a4f499b29fb6328014e76c5c29ee6b0a8e4053bf628daf3e709e28a06b9b68f4"
+    },
+    {
+      "path": "tests/test_end_to_end_audit.py",
+      "sha256": "260bc0eb4f2cded5fc1a13586961a8b63e2050eb5ca8f9f1ca6b3ee5aa7ad798"
+    },
+    {
+      "path": "tests/test_full_contract_audit.py",
+      "sha256": "6d0de1b77c0229b734a28cd63b862149c120f403c1024c952fc002566c32e041"
+    },
+    {
+      "path": "tests/test_generated_code_and_finalization.py",
+      "sha256": "b541cebc1d48155a1f5c346cc9313ca65835730d8cef2c3972d86d886a19df35"
+    },
+    {
+      "path": "tests/test_json_extraction.py",
+      "sha256": "c608f81b67c039972fd139e33056363d231c6825845bc07ef1d74d0e01d21eee"
+    },
+    {
+      "path": "tests/test_lease_receipts.py",
+      "sha256": "7db9e08a26cb57dc73b7b46f870398ca430b694c152b7f5b0ec98bf4533fb920"
+    },
+    {
+      "path": "tests/test_manager_lease_envelope.py",
+      "sha256": "9adee923eea548046c94b45822c01587616505adc32827b799814a0d1cc4d43b"
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "sha256": "f65226c9c5f6aa8acdae59ed04cef13854e2b0db9199e077951f0b92745edb47"
+    },
+    {
+      "path": "tests/test_prompt_tool_examples.py",
+      "sha256": "5cb3b3ad0c117d46b56501429df298288d08a46c52c7410bb42937746a055a5a"
+    },
+    {
+      "path": "tests/test_prompt_wording_v0225.py",
+      "sha256": "ac7a1ecc9ba5b8680011815c99fdcefba5f3b43496962d0555b0d527183622b7"
+    },
+    {
+      "path": "tests/test_provider_recording.py",
+      "sha256": "d0dfb079331781df2a71c6cbf3a1c499f5661e39285213e42cfe05cc36b36a29"
+    },
+    {
+      "path": "tests/test_provider_retry_http.py",
+      "sha256": "9a149eca59f74964cc938b5d431107b9db5e33ebd42f9c8274ed9c2fa77cf7b1"
+    },
+    {
+      "path": "tests/test_record_identity.py",
+      "sha256": "88c13dec4ed8e756ac927ba53f632dc848a74c93b36dd9f0eab3ef13fbed53b2"
+    },
+    {
+      "path": "tests/test_retry_sequences.py",
+      "sha256": "e104e89bb5ad4d1ac5716d05a706ddb6e17500b4a019d1d034bbdd43cda19860"
+    },
+    {
+      "path": "tests/test_schema_and_packaging.py",
+      "sha256": "fc4ac75481651a019aca3f165ad7b0a5394320f92c20d0f7f06b459456a4b1d2"
+    },
+    {
+      "path": "tests/test_transport_retry_waits.py",
+      "sha256": "36d713207ec55cbc5ea97a7888f0e40f85efc8ebf5aa758546831cef8c5ba4f7"
+    },
+    {
+      "path": "tests/test_xml_extraction.py",
+      "sha256": "c514a01e9a7ecf85791226aa6956b9e8caa59350ff3164ebb014360a4af74221"
+    }
+  ]
+}

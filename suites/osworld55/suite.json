@@ -1,0 +1,382 @@
+{
+  "suite_id": "harness2_osworld55",
+  "task_count": 55,
+  "domain_counts": {
+    "chrome": 3,
+    "gimp": 6,
+    "libreoffice_calc": 6,
+    "libreoffice_impress": 6,
+    "libreoffice_writer": 6,
+    "multi_apps": 5,
+    "os": 6,
+    "thunderbird": 6,
+    "vlc": 5,
+    "vs_code": 6
+  },
+  "source": "OSWorld (https://github.com/xlang-ai/OSWorld), Apache-2.0. Task definitions are copied byte-for-byte; sha256 is checked on load.",
+  "selection": "Fixed 55-task scope of the Harness Tax paper: 60 tasks selected per application, minus 5 whose outcome depends on live web content.",
+  "excluded": [
+    {
+      "id": "1704f00f-79e6-43a7-961b-cedd3724d5fd",
+      "domain": "chrome",
+      "instruction": "Find a large car from next Monday to Friday in Zurich, sorted by price.",
+      "reason": "Live car availability and prices for relative dates."
+    },
+    {
+      "id": "e1e75309-3ddb-4d09-92ec-de869c928143",
+      "domain": "chrome",
+      "instruction": "Computer, can you turn the webpage I'm looking at into a PDF file, save it to my Desktop with the default filename and set the margins to none?",
+      "reason": "Task content is a webpage loaded from an external URL."
+    },
+    {
+      "id": "fc6d8143-9452-4171-9459-7f515143419a",
+      "domain": "chrome",
+      "instruction": "Find flights from New York–Kennedy Airport to Chicago O'Hare Airport for tomorrow.",
+      "reason": "Live flight availability for a relative date."
+    },
+    {
+      "id": "6f4073b8-d8ea-4ade-8a18-c5d1d5d5aa9a",
+      "domain": "multi_apps",
+      "instruction": "I now want to count the meeting cities of the three machine learning conferences in the past ten years from 2013 to 2019(including 2013 and 2019). I have listed the names and years of the conferences in excel. Please fill in the vacant locations.",
+      "reason": "May require external reference lookup for conference locations."
+    },
+    {
+      "id": "bba3381f-b5eb-4439-bd9e-80c22218d5a7",
+      "domain": "vlc",
+      "instruction": "Can you start streaming the video from this link for me? https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+      "reason": "Playback depends on an external video stream."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+      "domain": "chrome",
+      "path": "tasks/chrome/030eeff7-b492-4218-b312-701ec99ee0cc.json",
+      "sha256": "cc45b3d50573593c637b0bd65f7db2c4f3ba6f203a7018ca9f3e3eb05e14c386"
+    },
+    {
+      "id": "6766f2b8-8a72-417f-a9e5-56fcaa735837",
+      "domain": "chrome",
+      "path": "tasks/chrome/6766f2b8-8a72-417f-a9e5-56fcaa735837.json",
+      "sha256": "65fb0beaa14b36ddcf7de31e2ac5c6893b34e2e7ba773f07e1f936572003cd1e"
+    },
+    {
+      "id": "9656a811-9b5b-4ddf-99c7-5117bcef0626",
+      "domain": "chrome",
+      "path": "tasks/chrome/9656a811-9b5b-4ddf-99c7-5117bcef0626.json",
+      "sha256": "7cb6d15afab069e4a6f56ea2824b12e27cb7fa163e56a0836e0ad82d78b4dd75"
+    },
+    {
+      "id": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+      "domain": "gimp",
+      "path": "tasks/gimp/2a729ded-3296-423d-aec4-7dd55ed5fbb3.json",
+      "sha256": "a2972fc8a5b955c570b84e4a2a689b74d7a73bc999ac4ee97d3c8379fcb6bd7c"
+    },
+    {
+      "id": "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+      "domain": "gimp",
+      "path": "tasks/gimp/72f83cdc-bf76-4531-9a1b-eb893a13f8aa.json",
+      "sha256": "b3f7039c63442b729006f49d642972fe630bcd7f416ee0b248185e63413e377c"
+    },
+    {
+      "id": "734d6579-c07d-47a8-9ae2-13339795476b",
+      "domain": "gimp",
+      "path": "tasks/gimp/734d6579-c07d-47a8-9ae2-13339795476b.json",
+      "sha256": "0584d833e04b6d408b5b7c4c6a534f215cb306c4828ee655603dd88655488059"
+    },
+    {
+      "id": "d16c99dc-2a1e-46f2-b350-d97c86c85c15",
+      "domain": "gimp",
+      "path": "tasks/gimp/d16c99dc-2a1e-46f2-b350-d97c86c85c15.json",
+      "sha256": "25cb2ebad76ad5fa3d3c45279b20f877619cd8409cc7987ac93a9d64c1890bed"
+    },
+    {
+      "id": "f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce",
+      "domain": "gimp",
+      "path": "tasks/gimp/f4aec372-4fb0-4df5-a52b-79e0e2a5d6ce.json",
+      "sha256": "4b8d1583ef8b9684e7df20e2dbac7819afa614bdfea5f8b2f03275f18fb4dbbb"
+    },
+    {
+      "id": "e2dd0213-26db-4349-abe5-d5667bfd725c",
+      "domain": "gimp",
+      "path": "tasks/gimp/e2dd0213-26db-4349-abe5-d5667bfd725c.json",
+      "sha256": "2a20e8919b2eeccbf0e069b0ab9ed0bf310e5e5d654b2d71b438df9deec8f38f"
+    },
+    {
+      "id": "12382c62-0cd1-4bf2-bdc8-1d20bf9b2371",
+      "domain": "libreoffice_calc",
+      "path": "tasks/libreoffice_calc/12382c62-0cd1-4bf2-bdc8-1d20bf9b2371.json",
+      "sha256": "a6b5a82c80ba00540edf5081dff6ea1edc7cd1abcda984fe72d021b1a7ee737b"
+    },
+    {
+      "id": "1de60575-bb6e-4c3d-9e6a-2fa699f9f197",
+      "domain": "libreoffice_calc",
+      "path": "tasks/libreoffice_calc/1de60575-bb6e-4c3d-9e6a-2fa699f9f197.json",
+      "sha256": "446b8dd35f32962f137351bc556cbd6c3f04ab6c54d826f124fe0c5327a1e2ee"
+    },
+    {
+      "id": "ecb0df7a-4e8d-4a03-b162-053391d3afaf",
+      "domain": "libreoffice_calc",
+      "path": "tasks/libreoffice_calc/ecb0df7a-4e8d-4a03-b162-053391d3afaf.json",
+      "sha256": "7011efda37467e2afc1073cd0d2236462ba353319426f8889180787c8af73684"
+    },
+    {
+      "id": "0cecd4f3-74de-457b-ba94-29ad6b5dafb6",
+      "domain": "libreoffice_calc",
+      "path": "tasks/libreoffice_calc/0cecd4f3-74de-457b-ba94-29ad6b5dafb6.json",
+      "sha256": "ca66b23e400a26626a7fb9da6b26e184d2f62caf0405239317a0b8e777305bff"
+    },
+    {
+      "id": "26a8440e-c166-4c50-aef4-bfb77314b46b",
+      "domain": "libreoffice_calc",
+      "path": "tasks/libreoffice_calc/26a8440e-c166-4c50-aef4-bfb77314b46b.json",
+      "sha256": "8b09545f8b83e2305d128d525fe8d3c2544781e64c97b4879bcf0f67952de6ca"
+    },
+    {
+      "id": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+      "domain": "libreoffice_calc",
+      "path": "tasks/libreoffice_calc/a9f325aa-8c05-4e4f-8341-9e4358565f4f.json",
+      "sha256": "2bbeb9baea9ab5612fc303edbf426f38b7e1500919a632c609687e4513f5a1ee"
+    },
+    {
+      "id": "21760ecb-8f62-40d2-8d85-0cee5725cb72",
+      "domain": "libreoffice_impress",
+      "path": "tasks/libreoffice_impress/21760ecb-8f62-40d2-8d85-0cee5725cb72.json",
+      "sha256": "653d609237911e9ba049e202a994e8ad511199f5471e1c2577e583c8ee0aeb42"
+    },
+    {
+      "id": "39be0d19-634d-4475-8768-09c130f5425d",
+      "domain": "libreoffice_impress",
+      "path": "tasks/libreoffice_impress/39be0d19-634d-4475-8768-09c130f5425d.json",
+      "sha256": "875be11cd9b384b5edb102a6e17556804c8677debcc8a610a55078ce1fd7cad4"
+    },
+    {
+      "id": "7ae48c60-f143-4119-b659-15b8f485eb9a",
+      "domain": "libreoffice_impress",
+      "path": "tasks/libreoffice_impress/7ae48c60-f143-4119-b659-15b8f485eb9a.json",
+      "sha256": "5887a28588ca45885d8c75c9a4ae4f398428c8839d6f7687ed01e837387c3d68"
+    },
+    {
+      "id": "c59742c0-4323-4b9d-8a02-723c251deaa0",
+      "domain": "libreoffice_impress",
+      "path": "tasks/libreoffice_impress/c59742c0-4323-4b9d-8a02-723c251deaa0.json",
+      "sha256": "e8a9552c03d3a8a126bd24f77dc80876efe76dac9b92b6340a306c94a5d65913"
+    },
+    {
+      "id": "04578141-1d42-4146-b9cf-6fab4ce5fd74",
+      "domain": "libreoffice_impress",
+      "path": "tasks/libreoffice_impress/04578141-1d42-4146-b9cf-6fab4ce5fd74.json",
+      "sha256": "36f63b205a16e2889c287738c6c0e5dfefcf1ddf00e17e750c5bc903d86c1b71"
+    },
+    {
+      "id": "5d901039-a89c-4bfb-967b-bf66f4df075e",
+      "domain": "libreoffice_impress",
+      "path": "tasks/libreoffice_impress/5d901039-a89c-4bfb-967b-bf66f4df075e.json",
+      "sha256": "23b1f8de916f3cf5940a147b45b02207dc9ea2f03ccad65be033e7cd84b5e408"
+    },
+    {
+      "id": "0810415c-bde4-4443-9047-d5f70165a697",
+      "domain": "libreoffice_writer",
+      "path": "tasks/libreoffice_writer/0810415c-bde4-4443-9047-d5f70165a697.json",
+      "sha256": "25b48b75bbe896e3b50f5304c831ff8c768ddf6057c4cca2f1901ba1ad6a4e3d"
+    },
+    {
+      "id": "0e47de2a-32e0-456c-a366-8c607ef7a9d2",
+      "domain": "libreoffice_writer",
+      "path": "tasks/libreoffice_writer/0e47de2a-32e0-456c-a366-8c607ef7a9d2.json",
+      "sha256": "4395cc3300da919051c2a318f0000db1d5c5de32af616abda99df7a284bed61d"
+    },
+    {
+      "id": "66399b0d-8fda-4618-95c4-bfc6191617e9",
+      "domain": "libreoffice_writer",
+      "path": "tasks/libreoffice_writer/66399b0d-8fda-4618-95c4-bfc6191617e9.json",
+      "sha256": "2c7a0804af650196c71036b6d7f9137230b08d0dd7efa6e084f3f98289c7ad00"
+    },
+    {
+      "id": "6ada715d-3aae-4a32-a6a7-429b2e43fb93",
+      "domain": "libreoffice_writer",
+      "path": "tasks/libreoffice_writer/6ada715d-3aae-4a32-a6a7-429b2e43fb93.json",
+      "sha256": "fb97515b966c948319a31022114b5883517c80cd77cebe23e9241d8fc136d312"
+    },
+    {
+      "id": "d53ff5ee-3b1a-431e-b2be-30ed2673079b",
+      "domain": "libreoffice_writer",
+      "path": "tasks/libreoffice_writer/d53ff5ee-3b1a-431e-b2be-30ed2673079b.json",
+      "sha256": "50cebf79a1c2abcc63cdc4da51a4ff1cf31d0e86ae204c34327230f4b481f9a0"
+    },
+    {
+      "id": "4bcb1253-a636-4df4-8cb0-a35c04dfef31",
+      "domain": "libreoffice_writer",
+      "path": "tasks/libreoffice_writer/4bcb1253-a636-4df4-8cb0-a35c04dfef31.json",
+      "sha256": "d4db8ac40c0080e3a24150bc5cac670f6fe1a99458fe62434c3ce3ad815de0b7"
+    },
+    {
+      "id": "227d2f97-562b-4ccb-ae47-a5ec9e142fbb",
+      "domain": "multi_apps",
+      "path": "tasks/multi_apps/227d2f97-562b-4ccb-ae47-a5ec9e142fbb.json",
+      "sha256": "227b0aa19cb5001b2fa5bfbd1cd25f078b3309da43fee11d1f52def842b06054"
+    },
+    {
+      "id": "3680a5ee-6870-426a-a997-eba929a0d25c",
+      "domain": "multi_apps",
+      "path": "tasks/multi_apps/3680a5ee-6870-426a-a997-eba929a0d25c.json",
+      "sha256": "8da6e5b54a47d475b0e93dd498cfd4729c637706a016ca76d8946b2de06e53f9"
+    },
+    {
+      "id": "82e3c869-49f6-4305-a7ce-f3e64a0618e7",
+      "domain": "multi_apps",
+      "path": "tasks/multi_apps/82e3c869-49f6-4305-a7ce-f3e64a0618e7.json",
+      "sha256": "361b91c5ffe40001bff57792295399249dbe63ccaeccf6f4f5e35582187610d6"
+    },
+    {
+      "id": "e135df7c-7687-4ac0-a5f0-76b74438b53e",
+      "domain": "multi_apps",
+      "path": "tasks/multi_apps/e135df7c-7687-4ac0-a5f0-76b74438b53e.json",
+      "sha256": "864e56ac2c99b50d95c7e789c6770aef3826da9fb468192ac15f8578973585c0"
+    },
+    {
+      "id": "f7dfbef3-7697-431c-883a-db8583a4e4f9",
+      "domain": "multi_apps",
+      "path": "tasks/multi_apps/f7dfbef3-7697-431c-883a-db8583a4e4f9.json",
+      "sha256": "63d49002f7ee393a5eab0b6c1b6f663a2bab04e9afd29f5a3e7b3535a376b5ec"
+    },
+    {
+      "id": "37887e8c-da15-4192-923c-08fa390a176d",
+      "domain": "os",
+      "path": "tasks/os/37887e8c-da15-4192-923c-08fa390a176d.json",
+      "sha256": "a1f0241bac2ec5aab2bc2a08a33c160f54ef099804430bc931466aaceb967a3a"
+    },
+    {
+      "id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+      "domain": "os",
+      "path": "tasks/os/3ce045a0-877b-42aa-8d2c-b4a863336ab8.json",
+      "sha256": "f18bdfd3cd642da199ac62839c5b9c499bc2c0aa15e542c71c998ef048bc2a60"
+    },
+    {
+      "id": "5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57",
+      "domain": "os",
+      "path": "tasks/os/5ea617a3-0e86-4ba6-aab2-dac9aa2e8d57.json",
+      "sha256": "4235cb5cf42f47c15c28a4c601592ded5f99bba7ffa89666b2c583adfbeea97a"
+    },
+    {
+      "id": "bedcedc4-4d72-425e-ad62-21960b11fe0d",
+      "domain": "os",
+      "path": "tasks/os/bedcedc4-4d72-425e-ad62-21960b11fe0d.json",
+      "sha256": "10f64270277d26bb9291722f4eabb4933fc95e5afec63cfc57ff3547f37b8e8d"
+    },
+    {
+      "id": "4d117223-a354-47fb-8b45-62ab1390a95f",
+      "domain": "os",
+      "path": "tasks/os/4d117223-a354-47fb-8b45-62ab1390a95f.json",
+      "sha256": "015c77ef82775babe8040ff0785ffc26d4a0f311e53e32eef0270d7fd81ad4f2"
+    },
+    {
+      "id": "5c1075ca-bb34-46a3-a7a0-029bd7463e79",
+      "domain": "os",
+      "path": "tasks/os/5c1075ca-bb34-46a3-a7a0-029bd7463e79.json",
+      "sha256": "6b57e8b32c048a252d8076fc280bf029f869e99e2938530ff78087aa7fdce410"
+    },
+    {
+      "id": "3f28fe4f-5d9d-4994-a456-efd78cfae1a3",
+      "domain": "thunderbird",
+      "path": "tasks/thunderbird/3f28fe4f-5d9d-4994-a456-efd78cfae1a3.json",
+      "sha256": "d47ced9d6f815349f2d268679649883fc567af340484b4e39108c72c0f842666"
+    },
+    {
+      "id": "3f49d2cc-f400-4e7d-90cc-9b18e401cc31",
+      "domain": "thunderbird",
+      "path": "tasks/thunderbird/3f49d2cc-f400-4e7d-90cc-9b18e401cc31.json",
+      "sha256": "06054781c43836ebf2093aab13dbad3a260a0db7d5dc7a9a70977e058c1a3b2c"
+    },
+    {
+      "id": "f201fbc3-44e6-46fc-bcaa-432f9815454c",
+      "domain": "thunderbird",
+      "path": "tasks/thunderbird/f201fbc3-44e6-46fc-bcaa-432f9815454c.json",
+      "sha256": "07ae081929531a01c11f3c3a5190ad440091cf23db35857b47f22ce241c3164e"
+    },
+    {
+      "id": "a10b69e1-6034-4a2b-93e1-571d45194f75",
+      "domain": "thunderbird",
+      "path": "tasks/thunderbird/a10b69e1-6034-4a2b-93e1-571d45194f75.json",
+      "sha256": "55ba72bff154a1192339c038a37887dfeeb78829e72c9c1867c07cb91bfa2b02"
+    },
+    {
+      "id": "9bc3cc16-074a-45ac-9bdc-b2a362e1daf3",
+      "domain": "thunderbird",
+      "path": "tasks/thunderbird/9bc3cc16-074a-45ac-9bdc-b2a362e1daf3.json",
+      "sha256": "8b4f59789cc5b024bb4532098c17990bae77e63d28059cb9fed3ad167f06336a"
+    },
+    {
+      "id": "dd84e895-72fd-4023-a336-97689ded257c",
+      "domain": "thunderbird",
+      "path": "tasks/thunderbird/dd84e895-72fd-4023-a336-97689ded257c.json",
+      "sha256": "61c3f8b81efe2ab797fd43cbebf521080b9b8d14a3ebe46ccea4a6ea0a6a9c50"
+    },
+    {
+      "id": "59f21cfb-0120-4326-b255-a5b827b38967",
+      "domain": "vlc",
+      "path": "tasks/vlc/59f21cfb-0120-4326-b255-a5b827b38967.json",
+      "sha256": "0810416ef1e1e35e03988bd8110bcedd913e5e13accc8ca603d2de21639aa15c"
+    },
+    {
+      "id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+      "domain": "vlc",
+      "path": "tasks/vlc/8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89.json",
+      "sha256": "c748047afac228978e7d4549977a85c26ac2532d9ad356c9c72cdb8924fe082c"
+    },
+    {
+      "id": "a5bbbcd5-b398-4c91-83d4-55e1e31bbb81",
+      "domain": "vlc",
+      "path": "tasks/vlc/a5bbbcd5-b398-4c91-83d4-55e1e31bbb81.json",
+      "sha256": "670ec8ae97207ade1ebc9a1ef77d1b61a807391d75a6b3a8f10cd1f48d71a443"
+    },
+    {
+      "id": "efcf0d81-0835-4880-b2fd-d866e8bc2294",
+      "domain": "vlc",
+      "path": "tasks/vlc/efcf0d81-0835-4880-b2fd-d866e8bc2294.json",
+      "sha256": "70b0a24d03301ec50ae5be1d43ba2f8a5e3d8fac7b2e6c948b7166ea75f084ba"
+    },
+    {
+      "id": "fba2c100-79e8-42df-ae74-b592418d54f4",
+      "domain": "vlc",
+      "path": "tasks/vlc/fba2c100-79e8-42df-ae74-b592418d54f4.json",
+      "sha256": "1da8403e299e71fdf0aaebac9197ca29887007556a872a128c45bd2a57d76a4d"
+    },
+    {
+      "id": "0512bb38-d531-4acf-9e7e-0add90816068",
+      "domain": "vs_code",
+      "path": "tasks/vs_code/0512bb38-d531-4acf-9e7e-0add90816068.json",
+      "sha256": "8b595ba8b04f6375264f0c31699e1912c048975a5f6e8d81219e06638897f67f"
+    },
+    {
+      "id": "0ed39f63-6049-43d4-ba4d-5fa2fe04a951",
+      "domain": "vs_code",
+      "path": "tasks/vs_code/0ed39f63-6049-43d4-ba4d-5fa2fe04a951.json",
+      "sha256": "ba53fb30a0d1064b46a68babbad9b082bb79b7228788c4643fca828c17c075ff"
+    },
+    {
+      "id": "70745df8-f2f5-42bd-8074-fbc10334fcc5",
+      "domain": "vs_code",
+      "path": "tasks/vs_code/70745df8-f2f5-42bd-8074-fbc10334fcc5.json",
+      "sha256": "b72f12162cd55412acbe0d103956d0cafa92f203ec7772a44f19b0287e3be449"
+    },
+    {
+      "id": "930fdb3b-11a8-46fe-9bac-577332e2640e",
+      "domain": "vs_code",
+      "path": "tasks/vs_code/930fdb3b-11a8-46fe-9bac-577332e2640e.json",
+      "sha256": "aa0c99be17c31536dac0a3561466a7ecd47e8688c7e1697dd5a9d6cd00e007bc"
+    },
+    {
+      "id": "6ed0a554-cbee-4b44-84ea-fd6c042f4fe1",
+      "domain": "vs_code",
+      "path": "tasks/vs_code/6ed0a554-cbee-4b44-84ea-fd6c042f4fe1.json",
+      "sha256": "54c4ebb4dff0af357c51d7c1d6f252aa2f9376c79007ffbe7dc65818ef90ba5e"
+    },
+    {
+      "id": "ec71221e-ac43-46f9-89b8-ee7d80f7e1c5",
+      "domain": "vs_code",
+      "path": "tasks/vs_code/ec71221e-ac43-46f9-89b8-ee7d80f7e1c5.json",
+      "sha256": "b9f50a23a983d7c339cf6169804073020cf3a5151ab8bb9c16d202071655adcf"
+    }
+  ]
+}

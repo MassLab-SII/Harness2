@@ -1,0 +1,9 @@
+{
+  "base_url": "https://judge.example.com",
+  "model": "your-judge-model",
+  "token_file": "/path/to/judge.token",
+  "parameters": {"temperature": 0, "max_tokens": 4096},
+  "timeout": 120,
+  "retries": 2,
+  "attempts": 3
+}

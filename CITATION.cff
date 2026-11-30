@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use Harness^2, please cite the paper below."
+title: "Harness^2"
+type: software
+license: Apache-2.0
+version: 1.0.0
+repository-code: "https://github.com/MassLab-SII/Harness2"
+url: "https://masslab-sii.github.io/Harness2/"
+preferred-citation:
+  type: article
+  title: "Harness Tax for GUI Agents"
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.36377"
+  url: "https://arxiv.org/abs/2611.36377"
+  identifiers:
+    - {type: other, value: "arXiv:2611.36377", description: "arXiv identifier"}
+  authors:
+    - {family-names: Zhao, given-names: Ji}
+    - {family-names: Wu, given-names: Taiqiang}
+    - {family-names: Yu, given-names: Xinlei}
+    - {family-names: Ma, given-names: Caoyuan}
+    - {family-names: Wan, given-names: Haiyuan}
+    - {family-names: Chang, given-names: Wenzheng}
+    - {family-names: Li, given-names: Hongyang}
+    - {family-names: Dong, given-names: Shuai}
+    - {family-names: Liu, given-names: Wenpu}
+    - {family-names: Zhang, given-names: Jinghao}
+    - {family-names: Liang, given-names: Zheming}
+    - {family-names: Xu, given-names: Yuqi}
+    - {family-names: Wang, given-names: Ziyue}
+    - {family-names: Hou, given-names: Haowen}
+    - {family-names: Wang, given-names: Dianyi}
+    - {family-names: Yu, given-names: Jun}
+    - {family-names: Gu, given-names: Yufei}
+    - {family-names: Xie, given-names: Zeke}
+    - {family-names: Wong, given-names: Ngai}
+    - {family-names: Wang, given-names: Xuehui}
+    - {family-names: Zhu, given-names: Yongfu}
+    - {family-names: Wang, given-names: Jiaqi}
+    - {family-names: Shao, given-names: Wenqi}

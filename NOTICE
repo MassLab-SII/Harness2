@@ -1,0 +1,21 @@
+Harness^2
+Copyright 2026 The Harness^2 Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+--------------------
+
+suites/osworld55/tasks/
+  Task definitions copied unchanged from OSWorld (https://github.com/xlang-ai/OSWorld),
+  Copyright 2024 XLANG NLP Lab, licensed under the Apache License, Version 2.0.
+
+harness2/tools.py, harness2/prompt.py, harness2/prompts/
+  The unified-schema action interface (`unified_schema`) adopts the action vocabulary of the Qwen
+  computer-use reference agent, and the code-as-action interface (`code_as_action`) adopts
+  the tool names of the Kimi K3 computer-use agent. Only tool and action names and their
+  argument structure are reused; the prompts, schemas, parsers and executors in this repository
+  were written independently.
+
+The OSWorld environment itself (desktop_env) is not distributed with this repository; a local
+OSWorld checkout is required to run episodes.
