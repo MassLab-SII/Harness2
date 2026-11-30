@@ -163,35 +163,6 @@ python -m harness2 report --results runs/my-model
 The report lists per-configuration summaries, paired comparisons against the reference configuration,
 and, once a model's harness × task matrix is complete, the paper's metrics (HI, Mean, Worst, Best, SD, P10, P90).
 
-## Task suite
-
-`suites/osworld55/` contains the 55 OSWorld task definitions used in the paper (unchanged files,
-with SHA-256 hashes in `suite.json`): Chrome 3, GIMP 6, Calc 6, Impress 6, Writer 6,
-multi-application 5, OS 6, Thunderbird 6, VLC 5, VS Code 6. Five further tasks of the original
-60-task selection depend on live web content and are listed under `excluded` in `suite.json`.
-`tools/select_tasks.py` documents the score-blind selection procedure.
-
-## Repository layout
-
-```
-harness2/        framework package (config, prompts, parsers, tools, runner, backends, report, metrics)
-suites/osworld55 the evaluation task suite
-tools/           run_matrix.py (campaign runner), freeze_sources.py, select_tasks.py
-tests/           offline unit tests (no VM, no network)
-docs/            protocol.md (overview), implementation_notes.md (detailed rules)
-examples/        configuration templates without credentials
-```
-
-Run the tests (`pip install -e ".[test]"` first):
-
-```bash
-PYTHONPATH=$PWD:$PWD/tests python -m unittest discover -s tests
-```
-
-`SOURCE_MANIFEST.json` pins the hash of every source file; `validate`, `matrix` and `run` refuse to
-start if the code differs. After editing code, run `python tools/freeze_sources.py` and
-create a new plan. Results from different source versions should be reported separately.
-
 ## Safety note
 
 Code-as-action executes model-written Python on the evaluation desktop. Run it only inside
