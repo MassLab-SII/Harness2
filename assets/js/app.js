@@ -36,13 +36,14 @@
 
   /* ---------------- leaderboard ---------------- */
   let sortKey = 'hi', sortDir = -1;
+  const board = $('#board'), detailsButton = $('#board-details');
+  const headers = [...board.querySelectorAll('th[data-k]')];
   const tbody = $('#board tbody');
   function renderBoard() {
     const rows = D.models.map(m => ({ m, ...m.stats, label: m.label }));
     const byHi = [...rows].sort((a, b) => b.hi - a.hi); byHi.forEach((r, i) => r.rank = i + 1);
     rows.sort((a, b) => {
-      const k = sortKey === 'rank' ? 'hi' : sortKey, d = sortKey === 'rank' ? -sortDir : sortDir;
-      return typeof a[k] === 'string' ? d * a[k].localeCompare(b[k]) : d * (a[k] - b[k]);
+      return typeof a[sortKey] === 'string' ? sortDir * a[sortKey].localeCompare(b[sortKey]) : sortDir * (a[sortKey] - b[sortKey]);
     });
     const best = k => Math.max(...rows.map(r => r[k]));
     tbody.innerHTML = rows.map(r => `
@@ -51,11 +52,14 @@
         <td><div class="mcell"><img src="assets/icons/${r.m.icon}.png" alt="">${r.label}<span class="tag">${r.m.kind === 'open' ? 'open' : 'closed'}</span></div></td>
         <td class="num hi ${r.hi === best('hi') ? 'top' : ''}">${fmt(r.hi)}</td>
         <td class="num ${r.mean === best('mean') ? 'top' : ''}">${fmt(r.mean)}</td>
-        <td class="num">${fmt(r.worst)}</td><td class="num">${fmt(r.best)}</td><td class="num">${fmt(r.sd)}</td>
-        <td class="num">${fmt(r.p10)}–${fmt(r.p90)}</td>
+        <td class="num detail">${fmt(r.worst)}</td><td class="num detail">${fmt(r.best)}</td><td class="num detail">${fmt(r.sd)}</td>
+        <td class="num detail">${fmt(r.p10)}–${fmt(r.p90)}</td>
         <td><canvas class="strip" data-id="${r.m.id}"></canvas></td>
       </tr>`).join('');
-    document.querySelectorAll('#board th').forEach(th => th.classList.toggle('sorted', th.dataset.k === sortKey));
+    headers.forEach(th => {
+      if (th.dataset.k === sortKey) th.setAttribute('aria-sort', sortDir === -1 ? 'descending' : 'ascending');
+      else th.removeAttribute('aria-sort');
+    });
     tbody.querySelectorAll('canvas.strip').forEach(drawStrip);
     tbody.querySelectorAll('tr').forEach(tr => tr.addEventListener('click', () => {
       selectModel(tr.dataset.id); document.getElementById('explorer').scrollIntoView();
@@ -75,10 +79,22 @@
     });
     g.globalAlpha = 1; g.fillStyle = palette.ink; g.fillRect(m.stats.mean / 100 * w - .5, 2, 1, h - 4);
   }
-  document.querySelectorAll('#board th[data-k]').forEach(th => th.addEventListener('click', () => {
-    if (sortKey === th.dataset.k) sortDir *= -1; else { sortKey = th.dataset.k; sortDir = th.dataset.k === 'label' ? 1 : -1; }
+  headers.forEach(th => th.querySelector('button').addEventListener('click', () => {
+    if (sortKey === th.dataset.k) sortDir *= -1;
+    else { sortKey = th.dataset.k; sortDir = ['rank', 'label'].includes(sortKey) ? 1 : -1; }
     renderBoard();
   }));
+  detailsButton.addEventListener('click', () => {
+    const expanded = board.classList.toggle('show-details');
+    detailsButton.setAttribute('aria-expanded', String(expanded));
+    detailsButton.textContent = expanded ? 'Fewer metrics' : 'More metrics';
+    $('#board-note').hidden = !expanded;
+    if (!expanded && headers.some(th => th.dataset.k === sortKey && th.classList.contains('detail'))) {
+      sortKey = 'hi'; sortDir = -1;
+    }
+    renderBoard();
+  });
+  detailsButton.hidden = false;
   renderBoard();
   window.addEventListener('resize', () => tbody.querySelectorAll('canvas.strip').forEach(drawStrip));
 
@@ -87,7 +103,7 @@
   function loadInterfaceSwitch() {
     S.model = 'k3';
     S.refMode = 'fixed';
-    S.ref = D.harness_tax_example.alternative; // Primitive, before the switch shown in Key findings.
+    S.ref = D.harness_tax_example.alternative; // Primitive, before the switch shown in Overview.
     setFromId(D.harness_tax_example.reference); // Unified, after the switch.
   }
   loadInterfaceSwitch();
