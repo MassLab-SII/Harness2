@@ -76,6 +76,20 @@ main,.hero,.footer,.nav{position:relative;z-index:1}
 .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.35em;text-transform:uppercase;margin:0 0 28px}
 .title{font:650 clamp(2.4rem,1.4rem + 3.2vw,4.5rem)/1.12 var(--serif);margin:0;letter-spacing:-.01em;color:var(--fg)}
 .title span{color:var(--accent-ink)}
+@media (min-width:56rem){
+  .title{position:relative;white-space:nowrap;--lamp:#4280ae;--halo:rgba(53,128,185,.46)}
+  [data-theme="dark"] .title{--lamp:#9ad6ff;--halo:rgba(121,194,255,.58)}
+  .title::before,.title::after{content:"";position:absolute;left:50%;top:calc(100% + 15px);pointer-events:none}
+  .title::before{width:7rem;height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,var(--accent-line),transparent)}
+  .title::after{width:7px;height:7px;border-radius:50%;background:var(--lamp);box-shadow:0 0 6px 2px var(--halo),0 0 16px 5px var(--halo);opacity:.75;transform:translate(-50%,-50%)}
+}
+@media (min-width:56rem) and (prefers-reduced-motion:no-preference){
+  .title::after{animation:title-breathe 3.6s ease-in-out infinite}
+}
+@keyframes title-breathe{
+  0%,100%{opacity:.44;transform:translate(-50%,-50%) scale(.84)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+}
 .subtitle{max-width:52ch;margin:30px auto 0;color:var(--body-text);font-size:clamp(1.25rem,1.125rem + .55vw,1.5rem);line-height:1.5;text-wrap:balance}
 .glow{color:var(--accent);font-weight:550}
 .authors{width:100%;max-width:90rem;margin:38px auto 0;text-wrap:pretty;
