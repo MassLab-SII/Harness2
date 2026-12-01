@@ -2,6 +2,7 @@
 (async function () {
   const D = await (await fetch('assets/data/summary.json')).json();
   const $ = s => document.querySelector(s);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const PROTO = [['native_tool_calls', 'Native calls'], ['python_block', 'Python blocks'], ['json_block', 'JSON blocks']];
   const IFACE = [['unified_schema', 'Unified-schema'], ['code_as_action', 'Code-as-action'], ['primitive', 'Primitive']];
@@ -131,6 +132,7 @@
   // Animated number readout.
   function tween(el, to, render) {
     const from = parseFloat(el.dataset.v ?? to), t0 = performance.now(); el.dataset.v = to;
+    if (reducedMotion.matches) { el.textContent = render(to); return; }
     (function step(now) {
       const k = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e;
       el.textContent = render(v); if (k < 1) requestAnimationFrame(step);
@@ -147,7 +149,7 @@
     $('#cfgid').textContent = id;
     tween($('#score'), v, x => x.toFixed(2));
     const taxEl = $('#tax'); tween(taxEl, tax, sgn);
-    taxEl.className = 'mono ' + (tax < -0.005 ? 'neg' : tax > 0.005 ? 'pos' : '');
+    taxEl.className = 'numeric ' + (tax < -0.005 ? 'neg' : tax > 0.005 ? 'pos' : '');
     $('#taxlab').textContent = S.refMode === 'best' ? 'vs model\'s best harness' : 'vs reference harness';
     const order = [...m.cfgMeans].map((x, j) => [x, j]).sort((a, b) => b[0] - a[0]);
     $('#rank').textContent = (order.findIndex(([, j]) => j === i) + 1) + ' / 126';
@@ -170,7 +172,7 @@
     const g = map.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
     geom = { left, top, cw, ch };
     const m = model(), cur = cfgIndex[currentId()], refI = cfgIndex[S.ref];
-    g.font = `10.5px ${getComputedStyle(document.body).getPropertyValue('--mono')}`;
+    g.font = `11px ${getComputedStyle(document.body).fontFamily}`;
     // column headers
     RES.forEach(([, lab], ri) => {
       const x0 = left + ri * 7 * cw;
@@ -265,12 +267,7 @@
     const to = +el.dataset.count; el.dataset.v = 0; tween(el, to, v => Math.round(v).toLocaleString('en-US'));
   });
 
-  // Reveal-on-scroll and active nav link.
+  // Reveal section content as it comes into view.
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.section > *').forEach(el => { el.classList.add('reveal'); io.observe(el); });
-  const links = [...document.querySelectorAll('.nav-links a')];
-  const so = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section[id]').forEach(s => so.observe(s));
 })();

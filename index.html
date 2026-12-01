@@ -20,8 +20,8 @@
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
 
-<nav class="nav">
-  <a class="brand" href="#top">H<sup>2</sup></a>
+<nav class="nav" aria-label="Primary navigation">
+  <a class="brand" href="#top" aria-label="Harness² home">H<sup>2</sup></a>
   <div class="nav-links">
     <a href="#abstract">Overview</a>
     <a href="#framework">Framework</a>
@@ -31,6 +31,9 @@
     <a href="#sft">SFT</a>
     <a href="#cite">Cite</a>
   </div>
+  <button type="button" class="contents-toggle" id="contents-toggle" aria-controls="contents" aria-expanded="false" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h16"/></svg>Contents
+  </button>
   <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
       <path class="moon" d="M20.1 15.1A8.4 8.4 0 0 1 8.9 3.9 8.4 8.4 0 1 0 20.1 15.1Z"/>
@@ -40,8 +43,8 @@
 </nav>
 
 <header class="hero" id="top">
-  <p class="eyebrow mono">arXiv:2611.36377 · 2026</p>
-  <h1 class="title">Harness Tax<br><span class="thin">for GUI Agents</span></h1>
+  <p class="eyebrow">arXiv:2611.36377 · 2026</p>
+  <h1 class="title">Harness Tax<br><span>for GUI Agents</span></h1>
   <p class="subtitle">On the same desktop tasks, changing only the action interface cost one model <b class="glow">more than 50 points</b>.</p>
 
   <ul class="authors" role="list" aria-label="Authors">
@@ -82,33 +85,47 @@
     <li id="aff-10"><sup aria-hidden="true">10</sup> SII</li>
     <li id="aff-11"><sup aria-hidden="true">11</sup> Explore Academy, JD</li>
   </ul>
-  <p class="notes mono"><span id="role-equal">‡ Equal contribution</span> <span id="role-lead">† Project leader</span> <span id="role-corresponding">* Corresponding author</span></p>
+  <p class="notes"><span id="role-equal">‡ Equal contribution</span> <span id="role-lead">† Project leader</span> <span id="role-corresponding">* Corresponding author</span></p>
 
   <div class="actions">
     <a class="btn" href="https://arxiv.org/abs/2611.36377">Paper</a>
     <a class="btn" href="https://github.com/MassLab-SII/Harness2">Code</a>
+    <a class="btn" href="#leaderboard">Leaderboard</a>
     <a class="btn ghost" href="#cite">BibTeX</a>
   </div>
 
   <div class="stats">
-    <div><span class="num mono" data-count="126">126</span><span class="lab">harness configurations</span></div>
-    <div><span class="num mono" data-count="8">8</span><span class="lab">frontier models</span></div>
-    <div><span class="num mono" data-count="55">55</span><span class="lab">OSWorld tasks</span></div>
-    <div><span class="num mono" data-count="55440">55,440</span><span class="lab">episodes</span></div>
+    <div><span class="num numeric" data-count="126">126</span><span class="lab">harness configurations</span></div>
+    <div><span class="num numeric" data-count="8">8</span><span class="lab">frontier models</span></div>
+    <div><span class="num numeric" data-count="55">55</span><span class="lab">OSWorld tasks</span></div>
+    <div><span class="num numeric" data-count="55440">55,440</span><span class="lab">episodes</span></div>
   </div>
   <a class="scroll-cue" href="#abstract" aria-label="Scroll"><span></span></a>
 </header>
 
+<div class="reading-layout">
+<nav class="contents" id="contents" aria-labelledby="contents-title">
+  <p id="contents-title">Contents</p>
+  <ol>
+    <li><a href="#abstract">Overview</a></li>
+    <li><a href="#framework">Harness² framework</a></li>
+    <li><a href="#findings">Key findings</a></li>
+    <li><a href="#leaderboard">Leaderboard</a></li>
+    <li><a href="#explorer">Configuration explorer</a></li>
+    <li><a href="#sft">Training for robustness</a></li>
+    <li><a href="#cite">Citation</a></li>
+  </ol>
+</nav>
 <main>
 <section id="abstract" class="section narrow">
-  <h2 class="h2"><span class="idx mono">01</span>Overview</h2>
+  <h2 class="h2"><span class="idx numeric">01</span>Overview</h2>
   <p class="lead">On the same 55 desktop tasks, Kimi K3 went from <strong>59 points ahead</strong> of Qwen3.8 Flash Next to <strong>49 points behind</strong>. All we changed was the interface the models used to click and type. We built <strong>Harness²</strong>, the first configurable, composable framework for cross-harness evaluation of desktop GUI agents, to test whether a model’s lead holds across 126 configurations.</p>
 </section>
 
 <section id="framework" class="section">
-  <h2 class="h2"><span class="idx mono">02</span>Harness² framework</h2>
+  <h2 class="h2"><span class="idx numeric">02</span>Harness² framework</h2>
   <p class="section-sub">Five components, composed independently. Everything else — model, task, inference settings, decision budget, retry policy and grader — is held fixed.</p>
-  <div class="formula mono">
+  <div class="formula">
     <span class="f-a">3 output protocols</span><i>×</i><span class="f-b">3 action interfaces</span><i>×</i><span class="f-c">7 history–image pairs</span><i>×</i><span class="f-d">2 resolutions</span><i>=</i><b>126</b>
   </div>
   <div class="comp-grid">
@@ -156,7 +173,7 @@
 </section>
 
 <section id="findings" class="section">
-  <h2 class="h2"><span class="idx mono">03</span>Key findings</h2>
+  <h2 class="h2"><span class="idx numeric">03</span>Key findings</h2>
   <article class="switch-example">
     <h3>One interface switch reversed the ranking</h3>
     <p>On the same 55 desktop tasks, we changed only how the models sent actions: from separate commands (primitive API) to one shared command (unified-schema API). Kimi K3 <strong>lost 55 points</strong> on average (88 to 33), while Qwen3.8 Flash Next <strong>gained 53 points</strong> (29 to 82).</p>
@@ -164,22 +181,22 @@
   </article>
   <div class="cards">
     <article class="card">
-      <div class="k mono">6 <small>of 8 models</small></div>
+      <div class="k numeric">6 <small>of 8 models</small></div>
       <h3>The action interface mattered most</h3>
       <p>For these six models, changing the action interface moved scores more on average, up or down, than changing any other single setting.</p>
     </article>
     <article class="card">
-      <div class="k mono">All 8 <small>models</small></div>
+      <div class="k numeric">All 8 <small>models</small></div>
       <h3>Shorter histories lowered scores</h3>
       <p>With one screenshot in both settings, every model scored lower on average when it received short action summaries in place of the full interaction history.</p>
     </article>
     <article class="card">
-      <div class="k mono">96<small class="sub">best score · 38 HI</small></div>
+      <div class="k numeric">96<small class="sub">best score · 38 HI</small></div>
       <h3>Best ≠ robust</h3>
       <p>Kimi K3 scored 96 with its best harness. Its Harness Index across all 126 configurations was 38.</p>
     </article>
     <article class="card">
-      <div class="k mono">99<small>%</small></div>
+      <div class="k numeric">99<small>%</small></div>
       <h3>Feedback recovers formats</h3>
       <p>When a model’s first action had a format error, feedback helped it send a valid action within three attempts about 99% of the time.</p>
     </article>
@@ -187,7 +204,7 @@
 </section>
 
 <section id="leaderboard" class="section">
-  <h2 class="h2"><span class="idx mono">04</span>Leaderboard</h2>
+  <h2 class="h2"><span class="idx numeric">04</span>Leaderboard</h2>
   <p class="section-sub">55 tasks × 126 harnesses per model. Mean pools all scored episodes; Worst, Best, SD and P10–P90 summarize the 126 per-configuration means. The strip shows every configuration, coloured by action interface. Click a header to sort.</p>
   <div class="legend"><span><i class="dot i-unified"></i>unified-schema</span><span><i class="dot i-code"></i>code-as-action</span><span><i class="dot i-prim"></i>primitive</span></div>
   <div class="table-wrap">
@@ -205,7 +222,7 @@
 </section>
 
 <section id="explorer" class="section">
-  <h2 class="h2"><span class="idx mono">05</span>Configuration explorer</h2>
+  <h2 class="h2"><span class="idx numeric">05</span>Configuration explorer</h2>
   <p class="section-sub">Pick a model and a harness. Each cell of the map is one configuration's mean over 55 tasks. The Harness Tax is measured against a reference you choose.</p>
 
   <div class="model-chips" id="chips"></div>
@@ -214,15 +231,15 @@
     <div class="controls" id="controls"></div>
 
     <div class="readout">
-      <div class="cfg-id mono" id="cfgid"></div>
+      <div class="cfg-id" id="cfgid"></div>
       <div class="score-row">
-        <div class="score"><span class="mono" id="score">—</span><small>mean task score</small></div>
-        <div class="metric"><span class="mono" id="tax">—</span><small id="taxlab">vs reference</small></div>
-        <div class="metric"><span class="mono" id="rank">—</span><small>rank among 126</small></div>
-        <div class="metric"><span class="mono" id="gapbest">—</span><small>gap to this model's best</small></div>
+        <div class="score"><span class="numeric" id="score">—</span><small>mean task score</small></div>
+        <div class="metric"><span class="numeric" id="tax">—</span><small id="taxlab">vs reference</small></div>
+        <div class="metric"><span class="numeric" id="rank">—</span><small>rank among 126</small></div>
+        <div class="metric"><span class="numeric" id="gapbest">—</span><small>gap to this model's best</small></div>
       </div>
       <div class="ref-row">
-        <span class="mono small" id="refid"></span>
+        <span class="small" id="refid"></span>
         <button class="btn sm" id="setref">Set current as reference</button>
         <button class="btn sm ghost" id="bestref">Use model's best</button>
       </div>
@@ -231,11 +248,11 @@
 
   <div class="map-wrap">
     <div class="map-head">
-      <h3>Harness map <small class="mono">rows: interface × protocol · columns: history / images × resolution</small></h3>
+      <h3>Harness map <small>rows: interface × protocol · columns: history / images × resolution</small></h3>
       <div class="scale"><span>0</span><i></i><span>100</span></div>
     </div>
     <canvas id="map" height="420"></canvas>
-    <div class="tip mono" id="tip"></div>
+    <div class="tip" id="tip"></div>
   </div>
 
   <div class="panel solo">
@@ -245,22 +262,22 @@
 </section>
 
 <section id="sft" class="section">
-  <h2 class="h2"><span class="idx mono">06</span>Training for robustness</h2>
+  <h2 class="h2"><span class="idx numeric">06</span>Training for robustness</h2>
   <p class="section-sub">Qwen3.8 27B, full-parameter SFT on ~300K step-level samples (ProCUA-SFT plus a curated set, no overlap with the 55 evaluation tasks). Only ~10% of the samples are cross-harness, collected under all 126 configurations.</p>
   <div class="sft-top">
-    <div class="sft-k"><span class="mono">63 → <b>68</b></span><small>mean · +5 points</small></div>
-    <div class="sft-k"><span class="mono">43 → <b>47</b></span><small>HI · +4 points</small></div>
-    <div class="sft-k"><span class="mono"><b>95</b>/126</span><small>configurations improve</small></div>
+    <div class="sft-k"><span class="numeric">63 → <b>68</b></span><small>mean · +5 points</small></div>
+    <div class="sft-k"><span class="numeric">43 → <b>47</b></span><small>HI · +4 points</small></div>
+    <div class="sft-k"><span class="numeric"><b>95</b>/126</span><small>configurations improve</small></div>
   </div>
   <div class="sft-grid" id="sftgrid"></div>
   <p class="small">Scores and gains are rounded separately.</p>
 </section>
 
 <section id="cite" class="section narrow">
-  <h2 class="h2"><span class="idx mono">07</span>Citation</h2>
+  <h2 class="h2"><span class="idx numeric">07</span>Citation</h2>
   <div class="bib">
     <button class="btn sm copy" id="copybib">Copy</button>
-<pre class="mono" id="bibtex">@article{zhao2026harnesstax,
+<pre id="bibtex">@article{zhao2026harnesstax,
   title   = {Harness Tax for GUI Agents},
   author  = {Ji Zhao and Taiqiang Wu and Xinlei Yu and Caoyuan Ma and Haiyuan Wan and Wenzheng Chang and
              Hongyang Li and Shuai Dong and Wenpu Liu and Jinghao Zhang and Zheming Liang and Yuqi Xu and
@@ -273,12 +290,14 @@
   </div>
 </section>
 </main>
+</div>
 
 <footer class="footer">
   <p>Harness² · Task definitions from <a href="https://github.com/xlang-ai/OSWorld">OSWorld</a> (Apache-2.0). Scores are single evaluations per configuration with the inference settings reported in the paper.</p>
 </footer>
 
 <script src="assets/js/field.js"></script>
+<script src="assets/js/navigation.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

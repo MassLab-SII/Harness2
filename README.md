@@ -6,6 +6,7 @@ Static site: plain HTML, CSS and JavaScript, with a hand-written WebGL backgroun
 index.html
 assets/css/style.css
 assets/js/theme.js      light/dark theme and saved preference
+assets/js/navigation.js section navigation and mobile contents menu
 assets/js/field.js      WebGL background (126-node lattice + dust)
 assets/js/app.js        leaderboard, configuration explorer, SFT panel
 assets/data/summary.json  Table 1 statistics and 126 configuration means per model (generated)
