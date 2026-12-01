@@ -76,7 +76,13 @@ main,.hero,.footer,.nav{position:relative;z-index:1}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 80px;background:var(--hero-background)}
 .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 28px}
 .title{font:500 clamp(2.4rem,1.4rem + 3.2vw,4.5rem)/1.12 var(--serif);margin:0;letter-spacing:-.02em;color:var(--fg)}
-.title span{color:var(--accent-ink)}
+.title .title-accent{color:var(--accent-ink)}
+/* typing.js: hidden letters keep their width, so the centered title never shifts. */
+.title-typing .title{visibility:hidden}
+.title-typing .title .ch.on{visibility:visible}
+.title .ch{position:relative}
+.title .ch.caret::after{content:"";position:absolute;right:-.07em;top:.14em;bottom:.06em;width:.06em;min-width:2px;border-radius:1px;background:var(--accent);animation:caret-blink 1s steps(1) infinite}
+@keyframes caret-blink{50%{opacity:0}}
 @media (min-width:56rem){
   .title{position:relative;white-space:nowrap;--lamp:#4280ae;--halo:rgba(53,128,185,.46)}
   [data-theme="dark"] .title{--lamp:#9ad6ff;--halo:rgba(121,194,255,.58)}
