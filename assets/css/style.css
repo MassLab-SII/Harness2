@@ -5,7 +5,7 @@
   --accent:#245782; --accent2:#615688; --accent-ink:#173b5a; --accent-soft:#e4edf5; --accent-line:#829eb5;
   --button-bg:#214766; --on-button:#fff; --positive:#24634f; --negative:#973f36;
   --i-unified:#a45a28; --i-code:#735a9c; --i-prim:#247b83; --chart-band:rgba(64,98,128,.12);
-  --field-opacity:.16;
+  --affil-marker:#5b6b7b; --field-opacity:.16;
   --sans:"Inter","Helvetica Neue","Segoe UI",system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono","SF Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -16,7 +16,7 @@
   --accent:#a3cdef; --accent2:#c8bae2; --accent-ink:#dfedff; --accent-soft:#354c63; --accent-line:#87a9c7;
   --button-bg:#c5dff4; --on-button:#1d354a; --positive:#a1dec0; --negative:#ffb7ae;
   --i-unified:#f2ae74; --i-code:#c6abea; --i-prim:#79c8d2; --chart-band:rgba(186,209,233,.16);
-  --field-opacity:.50;
+  --affil-marker:#aab9cb; --field-opacity:.50;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -52,12 +52,20 @@ main,.hero,.footer,.nav{position:relative;z-index:1}
 .title .thin{font-weight:250;color:var(--accent-ink)}
 .subtitle{max-width:52ch;margin:30px auto 0;color:var(--body-text);font-size:clamp(1.25rem,1.125rem + .55vw,1.5rem);line-height:1.5;text-wrap:balance}
 .glow{color:var(--accent);font-weight:550}
-.authors{max-width:1080px;margin:38px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 18px;
-  color:var(--fg);font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);font-weight:400;line-height:1.45}
+.authors{width:100%;max-width:90rem;margin:38px auto 0;text-wrap:pretty;
+  color:var(--fg);font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);font-weight:400;line-height:1.9}
+.authors li{display:inline;margin-inline:.14em}
+@media (min-width:75rem){
+  .authors{font-size:clamp(1.0625rem,1.4vw,1.1875rem);text-wrap:wrap}
+  .authors li{margin-inline:clamp(1px,1.2vw - 13px,6px)}
+  /* Two breaks give the 23 names three centered rows: 8, 8, 7. */
+  .authors li:nth-child(8)::after,.authors li:nth-child(16)::after{content:"\A";white-space:pre}
+}
 .authors,.affil{list-style:none;padding:0}
 .authors li,.affil li,.notes span{white-space:nowrap}
-.authors sup,.affil sup{color:var(--accent);font-size:.72em;font-weight:500;line-height:0}
+.authors sup,.affil sup{color:var(--affil-marker);font-size:.72em;font-weight:400;line-height:0}
 .authors sup{margin-left:2px}
+.authors .role-mark{margin-left:.12em;color:var(--accent);font-weight:500}
 .affil{max-width:100%;margin:18px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:3px 14px;color:var(--dim);font-size:clamp(1rem,.9375rem + .2vw,1.0625rem);line-height:1.55;letter-spacing:.035em}
 .notes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:10px 0 0;color:var(--faint);font-size:clamp(.875rem,.8125rem + .2vw,.9375rem);line-height:1.5}
 .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
