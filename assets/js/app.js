@@ -5,7 +5,13 @@
 
   const PROTO = [['native_tool_calls', 'Native calls'], ['python_block', 'Python blocks'], ['json_block', 'JSON blocks']];
   const IFACE = [['unified_schema', 'Unified-schema'], ['code_as_action', 'Code-as-action'], ['primitive', 'Primitive']];
-  const IFACE_COLOR = { unified_schema: '#f0a04b', code_as_action: '#a98be0', primitive: '#3fb4c9' };
+  function readChartPalette() {
+    const css = getComputedStyle(document.documentElement);
+    const token = name => css.getPropertyValue('--' + name).trim();
+    return { ink: token('fg'), muted: token('dim'), accent: token('accent'), line: token('line2'), band: token('chart-band'),
+      interfaces: { unified_schema: token('i-unified'), code_as_action: token('i-code'), primitive: token('i-prim') } };
+  }
+  let palette = readChartPalette();
   const PAIRS = [['full', 1], ['full', 5], ['full', 10], ['recent_k', 1], ['recent_k', 5], ['recent_k', 10], ['step_brief', 1]];
   const PAIR_LABEL = ([h, n]) => ({ full: 'Full', recent_k: 'Recent', step_brief: 'Briefs' }[h]) + ' · ' + n;
   const RES = [['1920x1080', '1920×1080'], ['1280x720', '1280×720']];
@@ -58,15 +64,15 @@
     const m = D.models.find(x => x.id === cv.dataset.id), dpr = devicePixelRatio || 1;
     const w = cv.clientWidth, h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr;
     const g = cv.getContext('2d'); g.scale(dpr, dpr);
-    g.strokeStyle = 'rgba(160,190,255,.12)'; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+    g.strokeStyle = palette.line; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
     const sorted = [...m.cfgMeans].sort((a, b) => a - b), q = p => sorted[Math.floor(p * (sorted.length - 1))];
-    g.fillStyle = 'rgba(160,190,255,.10)'; g.fillRect(q(.25) / 100 * w, 4, (q(.75) - q(.25)) / 100 * w, h - 8);
+    g.fillStyle = palette.band; g.fillRect(q(.25) / 100 * w, 4, (q(.75) - q(.25)) / 100 * w, h - 8);
     D.configs.forEach((c, i) => {
       const x = 3 + m.cfgMeans[i] / 100 * (w - 6), y = h / 2 + (((i * 37) % 11) - 5) * 1.8;
-      g.fillStyle = IFACE_COLOR[c.tool]; g.globalAlpha = .85; g.shadowColor = IFACE_COLOR[c.tool]; g.shadowBlur = 4;
+      g.fillStyle = palette.interfaces[c.tool]; g.globalAlpha = .85;
       g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill();
     });
-    g.globalAlpha = 1; g.shadowBlur = 0; g.fillStyle = '#fff'; g.fillRect(m.stats.mean / 100 * w - .5, 2, 1, h - 4);
+    g.globalAlpha = 1; g.fillStyle = palette.ink; g.fillRect(m.stats.mean / 100 * w - .5, 2, 1, h - 4);
   }
   document.querySelectorAll('#board th[data-k]').forEach(th => th.addEventListener('click', () => {
     if (sortKey === th.dataset.k) sortDir *= -1; else { sortKey = th.dataset.k; sortDir = th.dataset.k === 'label' ? 1 : -1; }
@@ -168,11 +174,11 @@
     // column headers
     RES.forEach(([, lab], ri) => {
       const x0 = left + ri * 7 * cw;
-      g.fillStyle = 'rgba(127,227,255,.75)'; g.textAlign = 'center'; g.fillText(lab, x0 + 3.5 * cw, 14);
-      g.strokeStyle = 'rgba(127,227,255,.25)'; g.beginPath(); g.moveTo(x0 + 4, 20); g.lineTo(x0 + 7 * cw - 4, 20); g.stroke();
+      g.fillStyle = palette.accent; g.textAlign = 'center'; g.fillText(lab, x0 + 3.5 * cw, 14);
+      g.strokeStyle = palette.line; g.beginPath(); g.moveTo(x0 + 4, 20); g.lineTo(x0 + 7 * cw - 4, 20); g.stroke();
     });
     COLS.forEach(([, k], c) => {
-      const [hh, n] = PAIRS[k]; g.fillStyle = 'rgba(160,175,205,.75)'; g.textAlign = 'center';
+      const [hh, n] = PAIRS[k]; g.fillStyle = palette.muted; g.textAlign = 'center';
       const lab = { full: 'F', recent_k: 'R', step_brief: 'B' }[hh], x = left + (c + .5) * cw;
       // Narrow screens stack letter over image count so neighbouring labels do not collide.
       if (narrow) { g.fillText(lab, x, 32); g.fillText(n, x, 43); } else g.fillText(lab + n, x, 38);
@@ -180,8 +186,8 @@
     // row headers
     ROWS.forEach(([t, f], r) => {
       const y = top + r * ch + ch / 2 + 4; g.textAlign = 'right';
-      g.fillStyle = IFACE_COLOR[t]; g.fillRect(4, top + r * ch + 3, 2, ch - 6);
-      g.fillStyle = 'rgba(200,210,235,.8)';
+      g.fillStyle = palette.interfaces[t]; g.fillRect(4, top + r * ch + 3, 2, ch - 6);
+      g.fillStyle = palette.ink;
       const pl = PROTO.find(p => p[0] === f)[1].split(' ')[0];
       g.fillText(narrow ? pl : IFACE.find(x => x[0] === t)[1].split('-')[0] + ' · ' + pl, left - 10, y);
     });
@@ -189,7 +195,8 @@
       const [hh, n] = PAIRS[k], i = cfgIndex[cfgId(f, t, n, hh, res)], v = m.cfgMeans[i];
       const x = left + c * cw + 1.5, y = top + r * ch + 1.5, cwi = cw - 3, chi = ch - 3;
       g.fillStyle = color(v); g.beginPath(); g.roundRect ? g.roundRect(x, y, cwi, chi, 4) : g.rect(x, y, cwi, chi); g.fill();
-      if (cw > 34) { g.fillStyle = v > 62 ? 'rgba(4,10,24,.85)' : 'rgba(230,240,255,.8)'; g.textAlign = 'center'; g.fillText(v.toFixed(0), x + cwi / 2, y + chi / 2 + 4); }
+      // Black and white text have equal contrast around score 47 on this colour scale.
+      if (cw > 34) { g.fillStyle = v >= 47 ? '#000' : '#fff'; g.textAlign = 'center'; g.fillText(v.toFixed(0), x + cwi / 2, y + chi / 2 + 4); }
       if (i === refI) { g.setLineDash([3, 3]); g.strokeStyle = '#ffb37a'; g.lineWidth = 1.5; g.strokeRect(x - .5, y - .5, cwi + 1, chi + 1); g.setLineDash([]); }
       if (i === cur) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.shadowColor = '#7fe3ff'; g.shadowBlur = 14; g.strokeRect(x - 1, y - 1, cwi + 2, chi + 2); g.shadowBlur = 0; }
       if (hover && hover.r === r && hover.c === c && i !== cur) { g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1; g.strokeRect(x - .5, y - .5, cwi + 1, chi + 1); }
@@ -232,6 +239,11 @@
   }
 
   update();
+  window.addEventListener('themechange', () => {
+    palette = readChartPalette();
+    tbody.querySelectorAll('canvas.strip').forEach(drawStrip);
+    drawMap();
+  });
 
   /* ---------------- SFT ---------------- */
   const gainLabel = gain => gain > 0 && gain < 1 ? '&lt;1 pt' : (gain > 0 ? '+' : '') + Math.round(gain);
