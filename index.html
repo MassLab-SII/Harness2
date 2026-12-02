@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#ffffff">
 <script src="assets/js/theme.js"></script>
 <script src="assets/js/typing.js"></script>
-<link rel="stylesheet" href="assets/css/style.css?v=7b5c319">
+<link rel="stylesheet" href="assets/css/style.css?v=e3bb361">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -120,6 +120,16 @@
 <section id="abstract" class="section narrow">
   <h2 class="h2"><span class="idx numeric">01</span>Overview</h2>
   <p class="lead">On the same 55 desktop tasks, Kimi K3’s mean score fell from <strong>87.7 to 32.7</strong>, while Qwen3.8 Flash Next’s rose from <strong>28.9 to 81.6</strong>. With all other settings fixed, one interface change reversed their ranking. GPT 6 Astra, by contrast, stayed unchanged. We built <strong>Harness²</strong>, the first configurable, composable framework for cross-harness evaluation of desktop GUI agents, to compare eight models across 126 configurations.</p>
+  <figure class="swap" id="swap">
+    <div class="swap-head">
+      <span class="swap-lab">Action interface</span>
+      <button class="swap-seg" id="swap-toggle" type="button" aria-label="Switch action interface">
+        <span class="swap-pill"></span><span data-k="primitive"></span><span data-k="unified_schema"></span>
+      </button>
+    </div>
+    <div class="swap-rows" id="swap-rows" aria-live="polite"></div>
+    <figcaption>Mean score on the 55 tasks. Only the action interface changes; output protocol, history, screenshots and resolution stay fixed.</figcaption>
+  </figure>
   <a href="#explorer" id="explore-switch">Explore this interface switch →</a>
 </section>
 
@@ -302,6 +312,6 @@
 
 <script src="assets/js/field.js"></script>
 <script src="assets/js/navigation.js"></script>
-<script src="assets/js/app.js?v=7826842"></script>
+<script src="assets/js/app.js?v=bb7a960"></script>
 </body>
 </html>
