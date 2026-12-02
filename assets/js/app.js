@@ -282,43 +282,60 @@
   });
   document.querySelectorAll('[data-pending]').forEach(a => { if (a.getAttribute('href') === '#') a.title = 'Link available soon'; });
 
-  // Overview: flip the action interface back and forth; bars, scores and row order follow.
+  // Overview: one interface switch, played one way on a loop. Falls drop with a bounce, rises overshoot,
+  // and a dashed ghost keeps the old height in view.
   (function interfaceSwap() {
     const box = $('#swap'), ex = D.harness_tax_example;
-    const ids = { unified_schema: ex.reference, primitive: ex.alternative };
-    const rows = ['k3', 'astra', 'qwen38'].map(id => {
+    const ids = { before: ex.alternative, after: ex.reference }; // primitive -> unified_schema
+    const cols = ['k3', 'astra', 'qwen38'].map(id => {
       const m = D.models.find(x => x.id === id);
-      const s = { primitive: m.cfgMeans[cfgIndex[ids.primitive]], unified_schema: m.cfgMeans[cfgIndex[ids.unified_schema]] };
-      const d = s.unified_schema - s.primitive, steady = Math.abs(d) < 1;
+      const from = m.cfgMeans[cfgIndex[ids.before]], to = m.cfgMeans[cfgIndex[ids.after]], d = to - from;
+      const dir = Math.abs(d) < 1 ? 'flat' : d > 0 ? 'up' : 'down';
       const el = document.createElement('div');
-      el.className = 'swap-row' + (steady ? ' steady' : '');
-      el.innerHTML = `<span class="nm"><img src="assets/icons/${m.icon}.png" alt="">${m.label}</span><span class="tr"><span class="b"></span></span>`
-        + `<span class="v numeric"></span><span class="d numeric ${steady ? 'flat' : d > 0 ? 'up' : 'down'}">${steady ? 'same' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1)}</span>`;
+      el.className = 'swap-col ' + dir;
+      el.innerHTML = `<div class="plot"><div class="ghost" style="height:${from}%"></div><div class="bar"></div>`
+        + `<div class="tag"><span class="d numeric">${dir === 'flat' ? 'same' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1)}</span><span class="v numeric"></span></div></div>`
+        + `<div class="nm"><img src="assets/icons/${m.icon}.png" alt="">${m.label}</div>`;
       $('#swap-rows').appendChild(el);
-      return { el, s, v: null };
+      return { el, from, to, dir, bar: el.querySelector('.bar'), tag: el.querySelector('.tag'), v: el.querySelector('.v') };
     });
-    const count = (r, to) => {
-      const out = r.el.querySelector('.v'), from = r.v ?? to, t0 = performance.now(); r.v = to;
-      if (reducedMotion.matches) { out.textContent = to.toFixed(1); return; }
-      (function step(now) {
-        const k = Math.min(1, (now - t0) / 900), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
-        out.textContent = (from + (to - from) * e).toFixed(1); if (k < 1) requestAnimationFrame(step);
-      })(t0);
+    const bounce = k => { // easeOutBounce
+      const n = 7.5625, w = 2.75;
+      if (k < 1 / w) return n * k * k;
+      if (k < 2 / w) return n * (k -= 1.5 / w) * k + .75;
+      if (k < 2.5 / w) return n * (k -= 2.25 / w) * k + .9375;
+      return n * (k -= 2.625 / w) * k + .984375;
     };
-    function show(state) {
-      box.dataset.s = state;
-      [...rows].sort((a, b) => b.s[state] - a.s[state]).forEach((r, rank) => { r.el.style.transform = `translateY(${rank * 50}px)`; });
-      rows.forEach(r => { r.el.querySelector('.b').style.width = r.s[state] + '%'; count(r, r.s[state]); });
-    }
-    const flip = () => show(box.dataset.s === 'primitive' ? 'unified_schema' : 'primitive');
-    show(reducedMotion.matches ? 'unified_schema' : 'primitive');
+    const overshoot = k => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2; // easeOutBack
+    const put = (c, v) => { c.bar.style.height = v + '%'; c.tag.style.bottom = v + '%'; c.v.textContent = v.toFixed(1); };
+    const settle = after => { box.dataset.s = after ? 'after' : 'before'; cols.forEach(c => put(c, after ? c.to : c.from)); };
 
-    // Loop continuously, pausing only while off screen or in a background tab.
-    let timer = null, visible = false;
+    let raf = 0, timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    function drop() {
+      const t0 = performance.now(), dur = 1300;
+      box.dataset.s = 'moving';
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / dur);
+        cols.forEach(c => put(c, c.from + (c.to - c.from) * (c.dir === 'down' ? bounce(k) : overshoot(k))));
+        if (k < 1) raf = requestAnimationFrame(step); else settle(true);
+      })(t0);
+    }
+    function cycle() {
+      box.classList.remove('fade'); settle(false);
+      later(drop, 1400);
+      later(() => box.classList.add('fade'), 1400 + 1300 + 3000);
+      later(cycle, 1400 + 1300 + 3000 + 450);
+    }
+    function stop() { cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; }
+
+    settle(reducedMotion.matches);
+    // Run only while visible; each start replays from the top.
+    let visible = false, running = false;
     const sync = () => {
       const run = visible && !document.hidden && !reducedMotion.matches;
-      if (run && !timer) timer = setInterval(flip, 3400);
-      if (!run && timer) { clearInterval(timer); timer = null; }
+      if (run && !running) { running = true; cycle(); }
+      if (!run && running) { running = false; stop(); box.classList.remove('fade'); settle(!reducedMotion.matches ? false : true); }
     };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .4 }).observe(box);
     document.addEventListener('visibilitychange', sync);
