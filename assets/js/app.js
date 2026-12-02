@@ -107,6 +107,7 @@
     setFromId(D.harness_tax_example.reference); // Unified, after the switch.
   }
   loadInterfaceSwitch();
+  S.model = 'astra'; // Open on the top model; the Overview link still loads the Kimi K3 switch.
   $('#explore-switch').addEventListener('click', () => { loadInterfaceSwitch(); update(); });
   const chips = $('#chips');
   const chipOrder = ['astra', 'fable', 'qwen38', 'glm', 'k3', 'k26', 'deepseek', 'qwen35'];
@@ -265,9 +266,12 @@
 
   /* ---------------- SFT ---------------- */
   const gainLabel = gain => gain > 0 && gain < 1 ? '&lt;1 pt' : (gain > 0 ? '+' : '') + Math.round(gain);
+  // Bars show the gain itself on one shared 0 → max scale; before/after scores are printed beside each row.
+  const sftGains = D.sft.components.flatMap(([, rows]) => rows.map(([, b, s]) => s - b));
+  const sftMax = Math.max(1, Math.ceil(Math.max(...sftGains) / 5) * 5);
   $('#sftgrid').innerHTML = D.sft.components.map(([name, rows]) => `<div class="panel"><h3>${name}</h3>${rows.map(([l, b, s]) => `
     <div class="srow"><span class="n">${l}<small>${Math.round(b)} → ${Math.round(s)}</small></span>
-      <div class="tr"><div class="b" style="width:${b}%"></div><div class="s" style="left:${b}%;width:${s - b}%"></div></div>
+      <div class="tr"><div class="g" style="width:${Math.max(0, s - b) / sftMax * 100}%"></div></div>
       <span class="d">${gainLabel(s - b)}</span></div>`).join('')}</div>`).join('');
 
   /* ---------------- misc ---------------- */
