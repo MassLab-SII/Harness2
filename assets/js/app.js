@@ -310,10 +310,11 @@
     const put = (c, v) => { c.bar.style.height = v + '%'; c.tag.style.bottom = v + '%'; c.v.textContent = v.toFixed(1); };
     const settle = after => { box.dataset.s = after ? 'after' : 'before'; cols.forEach(c => put(c, after ? c.to : c.from)); };
 
+    const HOLD = 900, DROP = 1000, SHOW = 2000, FADE = 350; // ms; one loop is about 4.3 s
     let raf = 0, timers = [];
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
     function drop() {
-      const t0 = performance.now(), dur = 1300;
+      const t0 = performance.now(), dur = DROP;
       box.dataset.s = 'moving';
       (function step(now) {
         const k = Math.min(1, (now - t0) / dur);
@@ -323,9 +324,9 @@
     }
     function cycle() {
       box.classList.remove('fade'); settle(false);
-      later(drop, 1400);
-      later(() => box.classList.add('fade'), 1400 + 1300 + 3000);
-      later(cycle, 1400 + 1300 + 3000 + 450);
+      later(drop, HOLD);
+      later(() => box.classList.add('fade'), HOLD + DROP + SHOW);
+      later(cycle, HOLD + DROP + SHOW + FADE);
     }
     function stop() { cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; }
 
