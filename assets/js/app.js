@@ -313,16 +313,15 @@
     const flip = () => show(box.dataset.s === 'primitive' ? 'unified_schema' : 'primitive');
     show(reducedMotion.matches ? 'unified_schema' : 'primitive');
 
-    // Autoplay only while visible; a click takes over manual control.
-    let timer = null, visible = false, manual = reducedMotion.matches;
+    // Loop continuously, pausing only while off screen or in a background tab.
+    let timer = null, visible = false;
     const sync = () => {
-      const run = visible && !manual && !document.hidden;
+      const run = visible && !document.hidden && !reducedMotion.matches;
       if (run && !timer) timer = setInterval(flip, 3400);
       if (!run && timer) { clearInterval(timer); timer = null; }
     };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: .4 }).observe(box);
     document.addEventListener('visibilitychange', sync);
-    $('#swap-toggle').addEventListener('click', () => { manual = true; sync(); flip(); });
   })();
 
   // Count-up for hero stats.

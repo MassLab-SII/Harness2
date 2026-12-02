@@ -147,13 +147,7 @@ main,.hero,.footer,.nav{position:relative;z-index:1}
 .lead{font-size:19px}
 #explore-switch{display:inline-block;font-weight:550}
 /* Overview: animated interface switch. Rows are absolutely placed so they can slide when the ranking flips. */
-.swap{margin:30px 0 22px;padding:22px 24px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.swap-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.swap-lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.swap-seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border:1px solid var(--line2);border-radius:999px;background:var(--soft);font:500 13px/1 var(--sans);color:var(--dim);cursor:pointer}
-.swap-seg>span[data-k]{width:24px;height:20px}
-.swap-pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--i-prim);transition:transform .55s cubic-bezier(.6,0,.2,1),background .55s}
-.swap[data-s="unified_schema"] .swap-pill{transform:translateX(100%);background:var(--i-unified)}
+.swap{margin:30px 0 22px;padding:18px 24px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .swap-rows{position:relative;height:150px}
 .swap-row{position:absolute;left:0;right:0;top:0;height:50px;display:grid;grid-template-columns:170px 1fr 58px 64px;align-items:center;gap:12px;font-size:14px;transition:transform .9s cubic-bezier(.6,0,.2,1) .25s}
 .swap-row .nm{display:flex;align-items:center;gap:8px;color:var(--fg);white-space:nowrap}
@@ -166,7 +160,7 @@ main,.hero,.footer,.nav{position:relative;z-index:1}
 .swap-row .d.up{color:var(--positive)}.swap-row .d.down{color:var(--negative)}.swap-row .d.flat{color:var(--faint)}
 .swap[data-s="unified_schema"] .swap-row .d{opacity:1;transition-delay:.9s}
 .swap figcaption{margin-top:8px;font-size:13px;color:var(--faint)}
-@media (max-width:640px){.swap{padding:18px 14px 12px}.swap-row{grid-template-columns:104px 1fr 44px 46px;gap:8px;font-size:12.5px}.swap-row .nm{white-space:normal;line-height:1.2}.swap-row .nm img{display:none}}
+@media (max-width:640px){.swap{padding:14px 14px 12px}.swap-row{grid-template-columns:104px 1fr 44px 46px;gap:8px;font-size:12.5px}.swap-row .nm{white-space:normal;line-height:1.2}.swap-row .nm img{display:none}}
 .section p{color:var(--body-text)}
 h3{font:650 1.08rem/1.3 var(--sans);margin:0 0 12px}
 h3 small{color:var(--faint);font-weight:300;font-size:11.5px;margin-left:8px}
