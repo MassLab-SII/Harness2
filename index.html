@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#ffffff">
 <script src="assets/js/theme.js"></script>
 <script src="assets/js/typing.js"></script>
-<link rel="stylesheet" href="assets/css/style.css?v=97d71c8">
+<link rel="stylesheet" href="assets/css/style.css?v=bf99f13">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -94,6 +94,9 @@
     <a class="btn ghost" href="#leaderboard">Leaderboard</a>
     <a class="btn ghost" href="#cite">BibTeX</a>
   </div>
+  <button class="video-link" id="watch-video" type="button">
+    <span class="play" aria-hidden="true"></span>Watch the one-minute overview
+  </button>
 
   <div class="stats">
     <div><span class="num numeric" data-count="126">126</span><span class="lab">harness configurations</span></div>
@@ -304,8 +307,16 @@
   <p>Harness² · Task definitions from <a href="https://github.com/xlang-ai/OSWorld">OSWorld</a> (Apache-2.0). Scores are single evaluations per configuration with the inference settings reported in the paper.</p>
 </footer>
 
+<dialog class="vmodal" id="vmodal" aria-label="Project overview video">
+  <button class="vmodal-x" id="vmodal-close" type="button" aria-label="Close video">&times;</button>
+  <video id="vmodal-player" controls playsinline preload="metadata"
+         poster="assets/media/harness-tax-overview-poster.jpg"
+         src="assets/media/harness-tax-overview.mp4"></video>
+</dialog>
+
 <script src="assets/js/field.js"></script>
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/app.js?v=5d4a05a"></script>
+<script src="assets/js/video.js?v=6a88f2f"></script>
 </body>
 </html>

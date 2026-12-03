@@ -125,6 +125,16 @@ main,.hero,.footer,.nav{position:relative;z-index:1}
 .btn.ghost:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
 .btn.sm{padding:6px 14px;font-size:11px}
 .btn[data-pending]{opacity:.55}
+.video-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:4px 2px;border:0;background:none;font:500 14.5px/1 var(--sans);color:var(--accent-ink);cursor:pointer;letter-spacing:.01em}
+.video-link:hover .play{background:var(--accent-ink);border-color:var(--accent-ink)}
+.video-link:hover .play::after{border-left-color:var(--on-button)}
+.video-link .play{position:relative;width:22px;height:22px;border:1px solid var(--line2);border-radius:50%;transition:background .2s,border-color .2s}
+.video-link .play::after{content:"";position:absolute;left:8px;top:6px;border-left:7px solid var(--accent-ink);border-top:5px solid transparent;border-bottom:5px solid transparent;transition:border-left-color .2s}
+.vmodal{width:min(1040px,94vw);max-width:none;padding:0;border:0;border-radius:12px;background:#0d1017;overflow:hidden}
+.vmodal::backdrop{background:rgba(10,14,20,.82);backdrop-filter:blur(3px)}
+.vmodal video{display:block;width:100%;height:auto;background:#0d1017}
+.vmodal-x{position:absolute;right:10px;top:8px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.vmodal-x:hover{background:rgba(255,255,255,.24)}
 @media (max-width:540px){
   .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,19.5rem);gap:8px}
   .actions .btn{justify-content:center;padding-inline:12px}
