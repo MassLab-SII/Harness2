@@ -32,10 +32,10 @@ the record/report pipeline used for those runs. The [project page](https://massl
 an interactive browser of all 126 configurations.
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/1b69893c-9f8d-42b2-81f0-fc9bb9e4f362" width="80%" controls poster="docs/assets/overview-poster.jpg"></video>
+  <a href="docs/assets/overview.mp4"><img src="docs/assets/overview-preview.gif" width="80%" alt="One interface switch: Kimi K3 falls from 87.7 to 32.7, Qwen3.8 Flash Next rises from 28.9 to 81.6, GPT 6 Astra stays flat"></a>
 </p>
 
-<p align="center"><b>One-minute overview</b> · also as <a href="docs/assets/overview.mp4">MP4 (2.5&nbsp;MB)</a></p>
+<p align="center"><b>▶ One-minute overview</b> · <a href="docs/assets/overview.mp4">MP4 (2.5&nbsp;MB)</a></p>
 
 ## Results
 
