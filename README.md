@@ -32,10 +32,10 @@ the record/report pipeline used for those runs. The [project page](https://massl
 an interactive browser of all 126 configurations.
 
 <p align="center">
-  <a href="docs/assets/overview.mp4"><img src="docs/assets/overview-poster.jpg" width="80%" alt="Watch the one-minute overview (MP4, 2.5 MB)"></a>
+  <video src="https://github.com/user-attachments/assets/1b69893c-9f8d-42b2-81f0-fc9bb9e4f362" width="80%" controls poster="docs/assets/overview-poster.jpg"></video>
 </p>
 
-<p align="center"><b>▶ <a href="docs/assets/overview.mp4">One-minute overview</a></b> (MP4, 2.5&nbsp;MB)</p>
+<p align="center"><b>One-minute overview</b> · also as <a href="docs/assets/overview.mp4">MP4 (2.5&nbsp;MB)</a></p>
 
 ## Results
 
