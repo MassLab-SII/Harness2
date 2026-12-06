@@ -31,6 +31,12 @@ This repository ships the exact task suite, prompts, parsers, tool schemas, exec
 the record/report pipeline used for those runs. The [project page](https://masslab-sii.github.io/Harness2/) has the leaderboard and
 an interactive browser of all 126 configurations.
 
+<p align="center">
+  <a href="docs/assets/overview.mp4"><img src="docs/assets/overview-poster.jpg" width="80%" alt="Watch the one-minute overview (MP4, 2.5 MB)"></a>
+</p>
+
+<p align="center"><b>▶ <a href="docs/assets/overview.mp4">One-minute overview</a></b> (MP4, 2.5&nbsp;MB)</p>
+
 ## Results
 
 <p align="center">
