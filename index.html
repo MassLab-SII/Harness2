@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#ffffff">
 <script src="assets/js/theme.js"></script>
 <script src="assets/js/typing.js"></script>
-<link rel="stylesheet" href="assets/css/style.css?v=bf99f13">
+<link rel="stylesheet" href="assets/css/style.css?v=123b5d0">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -94,9 +94,6 @@
     <a class="btn ghost" href="#leaderboard">Leaderboard</a>
     <a class="btn ghost" href="#cite">BibTeX</a>
   </div>
-  <button class="video-link" id="watch-video" type="button">
-    <span class="play" aria-hidden="true"></span>Watch the one-minute overview
-  </button>
 
   <div class="stats">
     <div><span class="num numeric" data-count="126">126</span><span class="lab">harness configurations</span></div>
@@ -122,6 +119,12 @@
 <main>
 <section id="abstract" class="section narrow">
   <h2 class="h2"><span class="idx numeric">01</span>Overview</h2>
+  <figure class="ov-video">
+    <figcaption class="ov-label"><span>One-minute overview</span><span class="numeric">1:08</span></figcaption>
+    <video id="ov-player" controls playsinline muted preload="metadata"
+           poster="assets/media/harness-tax-overview-poster.jpg"
+           src="assets/media/harness-tax-overview.mp4"></video>
+  </figure>
   <p class="lead">On the same 55 desktop tasks, Kimi K3’s mean score fell from <strong>87.7 to 32.7</strong>, while Qwen3.8 Flash Next’s rose from <strong>28.9 to 81.6</strong>. With all other settings fixed, one interface change reversed their ranking. GPT 6 Astra, by contrast, stayed unchanged. We built <strong>Harness²</strong>, the first configurable, composable framework for cross-harness evaluation of desktop GUI agents, to compare eight models across 126 configurations.</p>
   <figure class="swap" id="swap">
     <div class="swap-rows" id="swap-rows"></div>
@@ -307,16 +310,9 @@
   <p>Harness² · Task definitions from <a href="https://github.com/xlang-ai/OSWorld">OSWorld</a> (Apache-2.0). Scores are single evaluations per configuration with the inference settings reported in the paper.</p>
 </footer>
 
-<dialog class="vmodal" id="vmodal" aria-label="Project overview video">
-  <button class="vmodal-x" id="vmodal-close" type="button" aria-label="Close video">&times;</button>
-  <video id="vmodal-player" controls playsinline preload="metadata"
-         poster="assets/media/harness-tax-overview-poster.jpg"
-         src="assets/media/harness-tax-overview.mp4"></video>
-</dialog>
-
 <script src="assets/js/field.js"></script>
 <script src="assets/js/navigation.js"></script>
 <script src="assets/js/app.js?v=5d4a05a"></script>
-<script src="assets/js/video.js?v=6a88f2f"></script>
+<script src="assets/js/video.js?v=9251cd1"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 (() => {
-  // Hero link opens the overview video in a native modal; closing stops playback.
-  const dlg = document.getElementById('vmodal');
-  if (!dlg || !dlg.showModal) return;
-  const link = document.getElementById('watch-video'), video = document.getElementById('vmodal-player');
-  link.addEventListener('click', () => { dlg.showModal(); video.play().catch(() => {}); });
-  const shut = () => { video.pause(); video.currentTime = 0; if (dlg.open) dlg.close(); };
-  document.getElementById('vmodal-close').addEventListener('click', shut);
-  dlg.addEventListener('click', e => { if (e.target === dlg) shut(); }); // click the backdrop
-  dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); }); // Esc
+  // Overview video: starts when it scrolls into view, pauses when it leaves.
+  const video = document.getElementById('ov-player');
+  if (!video) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // leave it paused
+  let started = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!started) started = true; video.play().catch(() => {}); }
+    else if (!video.paused) video.pause();
+  }, { threshold: .15 }).observe(video);
 })();
