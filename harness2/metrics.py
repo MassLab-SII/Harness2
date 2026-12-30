@@ -43,6 +43,11 @@ def score_file_metrics(path):
         matrix = model['scores']
         if len(matrix) != len(data['configs']) or any(len(row) != len(data['tasks']) for row in matrix):
             raise ValueError('score matrix does not match configs x tasks: ' + model['id'])
+        # Match the episode grader's score domain. The range check also rejects NaN and infinities.
+        for h, row in enumerate(matrix):
+            for t, score in enumerate(row):
+                if type(score) not in (int, float) or not 0 <= score <= 1:
+                    raise ValueError(f"{model['id']}: scores[{h}][{t}] must be a number in [0, 1]")
         stats = summarize(matrix)
         rows.append({'model': model['label'], **{k: round(stats[k], 2) for k in TABLE_KEYS},
                      **{k: stats[k] for k in ('harnesses', 'tasks')}})

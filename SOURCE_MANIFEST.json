@@ -39,7 +39,7 @@
     },
     {
       "path": "harness2/metrics.py",
-      "sha256": "9d7129c11a1072170b497adb3d7d480f2e4b3ba91ad305776bca4843eb395f92"
+      "sha256": "c411bad93e861dac2ac3ba3e7b2658c3f456be47d29648d7e838d2a0ec4f2d59"
     },
     {
       "path": "harness2/prompt.py",
@@ -147,7 +147,7 @@
     },
     {
       "path": "tests/test_metrics.py",
-      "sha256": "f65226c9c5f6aa8acdae59ed04cef13854e2b0db9199e077951f0b92745edb47"
+      "sha256": "387edaaefd48ab1315e09fa8901e58d58255e8e361b04b0e5ff9aa531ec31f31"
     },
     {
       "path": "tests/test_prompt_tool_examples.py",
